@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rise Rebuild</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Rise Rebuild</h1>
+      <p class="subtitle">Rebuild your courses</p>
+    </header>
+
+    <!-- Not on Rise page -->
+    <div id="not-rise-view" class="view">
+      <div class="message warning">
+        <p>Open a Rise course in the editor first</p>
+      </div>
+      <a href="https://rise.articulate.com" target="_blank" class="btn btn-secondary">
+        Open Rise &rarr;
+      </a>
+    </div>
+
+    <!-- Not logged in -->
+    <div id="no-auth-view" class="view hidden">
+      <div class="message warning">
+        <p>Please log in at the web app first</p>
+      </div>
+      <a href="" id="login-link" target="_blank" class="btn btn-primary">
+        Log in &rarr;
+      </a>
+    </div>
+
+    <!-- Ready to build - shows paid course list -->
+    <div id="ready-view" class="view hidden">
+      <div class="message success">
+        <p>Connected to Rise</p>
+      </div>
+
+      <div id="course-list-container">
+        <h3>Ready to Rebuild</h3>
+        <div id="course-list" class="course-list"></div>
+        <div id="no-courses" class="no-courses hidden">
+          <p>No paid courses ready to rebuild.</p>
+        </div>
+        <a href="" id="web-app-link" target="_blank" class="btn btn-secondary btn-small">
+          Upload a Course &rarr;
+        </a>
+      </div>
+    </div>
+
+    <!-- Building -->
+    <div id="building-view" class="view hidden">
+      <h3>Rebuilding Course</h3>
+      <p id="building-title" class="building-title"></p>
+      <div class="progress-container">
+        <div id="progress-bar" class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <p id="progress-text" class="progress-text">Starting...</p>
+      </div>
+    </div>
+
+    <!-- Complete -->
+    <div id="complete-view" class="view hidden">
+      <div class="message success">
+        <p>Rebuild complete!</p>
+      </div>
+      <p id="complete-title"></p>
+      <button id="done-btn" class="btn btn-primary">Done</button>
+    </div>
+
+    <!-- Error -->
+    <div id="error-view" class="view hidden">
+      <div class="message error">
+        <p id="error-message">An error occurred</p>
+      </div>
+      <button id="retry-btn" class="btn btn-secondary">Try Again</button>
+    </div>
+
+    <footer class="footer">
+      <span>Rise Rebuild</span>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

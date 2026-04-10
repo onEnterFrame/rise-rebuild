@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Rise Rebuild",
+  "description": "Rebuild Articulate Rise courses from published SCORM/xAPI packages. Extract, preview, and rebuild directly in Rise.",
+  "version": "1.0.0",
+  "icons": {
+    "16": "icons/icon_16.png",
+    "48": "icons/icon_48.png",
+    "128": "icons/icon_128.png"
+  },
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://rise.articulate.com/*",
+    "https://*.supabase.co/*",
+    "http://localhost:3032/*",
+    "https://api.riserebuild.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon_16.png",
+      "48": "icons/icon_48.png",
+      "128": "icons/icon_128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://rise.articulate.com/authoring/*"
+      ],
+      "js": [
+        "contentScript.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "externally_connectable": {
+    "matches": [
+      "http://localhost:5177/*",
+      "https://riserebuild.com/*",
+      "https://www.riserebuild.com/*"
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "pageScript.js"
+      ],
+      "matches": [
+        "*://rise.articulate.com/*"
+      ]
+    }
+  ]
+}
